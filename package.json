@@ -1,9 +1,9 @@
 {
-  "name": "thespiritualdove",
+  "name": "thesaffronroutes",
   "type": "module",
   "version": "1.0.0",
   "private": true,
-  "description": "The Spiritual Dove \u2014 a travel and spirituality journal.",
+  "description": "The Saffron Routes \u2014 a travel and spirituality journal.",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

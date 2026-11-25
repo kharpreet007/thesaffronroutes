@@ -1,4 +1,4 @@
-# The Spiritual Dove
+# The Saffron Routes
 
 A travel & spirituality journal built with [Astro](https://astro.build). Static, fast, and easy to grow: every destination and story is a Markdown file.
 

@@ -3,7 +3,7 @@
  * social links and form integrations in one place.
  */
 export const site = {
-  name: 'The Spiritual Dove',
+  name: 'The Saffron Routes',
   tagline: 'Every journey brings you closer to something deeper.',
   description:
     'A travel and spirituality journal exploring sacred places, local stories, and the meaning we find in the journeys we take.',
