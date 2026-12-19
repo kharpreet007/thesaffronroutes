@@ -7,9 +7,9 @@ featured: true
 sample: true
 cover:
   image: /images/stories/self-discovery.jpg
-  focus: 65% 55%
+  focus: 70% 60%
   scene: stillness
-  alt: A person sitting on stone steps by a river at sunset, watching small boats drift past temples along the far bank
+  alt: An open journal, pen, camera and cup of tea on a rock at sunrise, overlooking misty mountain ridges
 places:
   - vrindavan
 tags: [self-discovery, reflection]
