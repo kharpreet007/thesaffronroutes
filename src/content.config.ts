@@ -85,7 +85,18 @@ const places = defineCollection({
         intro: z.string().optional(),
         areas: z.array(z.object({ name: z.string(), text: z.string() })).default([]),
         // Your own recommended hotels/guest houses. Leave empty to show a placeholder.
-        recommended: z.array(z.object({ name: z.string(), note: z.string().optional(), url: z.string().optional() })).default([]),
+        // `kind` groups them on the page: hotels first, then Airbnb / home-style stays.
+        recommended: z
+          .array(
+            z.object({
+              name: z.string(),
+              kind: z.enum(['hotel', 'airbnb']).default('hotel'),
+              note: z.string().optional(),
+              url: z.string().optional(),
+              linkLabel: z.string().optional(),
+            })
+          )
+          .default([]),
       })
       .default({}),
     // How to get there and get around.

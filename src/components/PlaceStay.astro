@@ -8,11 +8,15 @@ interface Props {
   stay: {
     intro?: string;
     areas: { name: string; text: string }[];
-    recommended: { name: string; note?: string; url?: string }[];
+    recommended: { name: string; kind: 'hotel' | 'airbnb'; note?: string; url?: string; linkLabel?: string }[];
   };
 }
 const { city, fileId, stay } = Astro.props;
 const q = encodeURIComponent(city);
+const groups = [
+  { kind: 'hotel', title: 'Pocket-friendly hotels', icon: 'bed' },
+  { kind: 'airbnb', title: 'Airbnb stays with a home feel', icon: 'home' },
+] as const;
 const searches = [
   { label: 'Google Hotels', url: `https://www.google.com/travel/hotels/${q}` },
   { label: 'Booking.com', url: `https://www.booking.com/searchresults.html?ss=${q}` },
@@ -40,23 +44,37 @@ const searches = [
 <h3 class="sub">Recommended stays</h3>
 {
   stay.recommended.length > 0 ? (
-    <ul class="recs">
-      {stay.recommended.map((r) => (
-        <li>
-          <Icon name="bed" />
-          <div>
-            {r.url ? (
-              <a href={r.url} target="_blank" rel="noopener">
-                {r.name}
-              </a>
-            ) : (
-              <strong>{r.name}</strong>
-            )}
-            {r.note && <p>{r.note}</p>}
+    <>
+      {groups.map((g) => {
+        const items = stay.recommended.filter((r) => r.kind === g.kind);
+        if (items.length === 0) return null;
+        return (
+          <div class="recgroup">
+            <p class="recgroup__title">
+              <Icon name={g.icon} size={16} />
+              {g.title}
+            </p>
+            <ul class="recs">
+              {items.map((r) => (
+                <li>
+                  <Icon name={g.icon} />
+                  <div class="recs__text">
+                    <strong>{r.name}</strong>
+                    {r.note && <p>{r.note}</p>}
+                  </div>
+                  {r.url && (
+                    <a class="pill recs__link" href={r.url} target="_blank" rel="noopener">
+                      {r.linkLabel ?? 'View'} <Icon name="external" size={14} />
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
           </div>
-        </li>
-      ))}
-    </ul>
+        );
+      })}
+      <p class="recnote">Suggestions only, not paid endorsements. Rates, availability and quality change, so check recent reviews before you book.</p>
+    </>
   ) : (
     <Placeholder label="Add stays you have used or trust">
       <p>
@@ -127,10 +145,37 @@ const searches = [
     border-radius: var(--radius-sm);
     background: var(--white);
   }
-  .recs li :global(svg) {
+  .recs li > :global(svg) {
     flex: none;
     color: var(--saffron);
     margin-top: 0.2rem;
+  }
+  .recs__text {
+    flex: 1;
+    min-width: 0;
+  }
+  .recs__link {
+    flex: none;
+    align-self: center;
+  }
+  .recgroup {
+    margin-top: 1rem;
+  }
+  .recgroup__title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .recnote {
+    margin: 1rem 0 0;
+    font-size: 0.85rem;
+    color: var(--ink-faint);
   }
   .recs p {
     margin: 0.2rem 0 0;

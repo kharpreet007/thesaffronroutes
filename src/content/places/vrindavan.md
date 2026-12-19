@@ -162,7 +162,27 @@ stay:
       text: Several temples and ashrams offer simple rooms for visitors. Rules on meals, timings and conduct apply.
     - name: Mathura
       text: About 12 km away, with more hotel choice and the main railway station. Useful if Vrindavan is fully booked.
-  recommended: []
+  recommended:
+    - name: Hotel Tulsi Garden
+      kind: hotel
+      url: https://www.google.com/maps/search/?api=1&query=Hotel+Tulsi+Garden+Vrindavan
+      linkLabel: See on map
+    - name: Hotel Tulsi Grand Inn
+      kind: hotel
+      url: https://www.google.com/maps/search/?api=1&query=Hotel+Tulsi+Grand+Inn+Vrindavan
+      linkLabel: See on map
+    - name: Hotel Country Inn
+      kind: hotel
+      url: https://www.google.com/maps/search/?api=1&query=Hotel+Country+Inn+Vrindavan
+      linkLabel: See on map
+    - name: Yugal Retreat
+      kind: airbnb
+      url: https://www.google.com/search?q=Yugal+Retreat+Vrindavan+Airbnb
+      linkLabel: Search online
+    - name: Radha Sneham
+      kind: airbnb
+      url: https://www.google.com/search?q=Radha+Sneham+Vrindavan+Airbnb
+      linkLabel: Search online
 transport:
   - mode: air
     title: By air
