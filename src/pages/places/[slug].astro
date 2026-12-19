@@ -52,26 +52,31 @@ const toc = [
   { id: 'etiquette', label: 'Responsible travel' },
 ];
 ---
-<BaseLayout title={d.title} description={d.excerpt} type="article">
+<BaseLayout title={d.title} description={d.excerpt} type="article" overlayHeader>
   <article class="place">
-    <header class="place__header container">
-      <a class="back-link" href="/places/"><Icon name="arrow-left" size={16} /> Back to Places</a>
-      <a class="tag" href={`/places/?category=${slugify(d.category)}`}>{d.category}</a>
-      <h1>{d.title}</h1>
-      <p class="place__loc"><Icon name="pin" size={18} /> {formatLocation(d)}</p>
-      <nav class="quick" aria-label="Jump to">
-        <a class="pill" href="#location"><Icon name="map" size={16} /> Location</a>
-        {(hasItinerary || d.highlights.length > 0) && <a class="pill" href="#see"><Icon name="route" size={16} /> {hasItinerary ? 'Itinerary' : 'Things to see'}</a>}
-        <a class="pill" href="#hotels"><Icon name="bed" size={16} /> Hotels</a>
-        {d.transport.length > 0 && <a class="pill" href="#transport"><Icon name="train" size={16} /> Transportation</a>}
-      </nav>
+    <header class="hero">
+      <div class="hero__media"><Cover cover={d.cover} ratio="16 / 9" eager /></div>
+      <div class="hero__shade" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <a class="hero__back" href="/places/"><Icon name="arrow-left" size={16} /> Back to Places</a>
+        <a class="hero__tag" href={`/places/?category=${slugify(d.category)}`}>{d.category}</a>
+        <h1>{d.title}</h1>
+        <p class="hero__loc"><Icon name="pin" size={18} /> {formatLocation(d)}</p>
+        <p class="hero__excerpt">{d.excerpt}</p>
+        <nav class="quick" aria-label="Jump to">
+          <a class="qpill" style="--c:#0e7c7b" href="#location"><Icon name="map" size={16} /> Location</a>
+          {(hasItinerary || d.highlights.length > 0) && <a class="qpill" style="--c:#3a3f9a" href="#see"><Icon name="route" size={16} /> {hasItinerary ? 'Itinerary' : 'Things to see'}</a>}
+          <a class="qpill" style="--c:#c23a62" href="#hotels"><Icon name="bed" size={16} /> Hotels</a>
+          {d.transport.length > 0 && <a class="qpill" style="--c:#a86a08" href="#transport"><Icon name="train" size={16} /> Transportation</a>}
+        </nav>
+      </div>
     </header>
 
-    <div class="container">
-      <figure class="place__cover">
-        <Cover cover={d.cover} ratio="16 / 9" eager />
-        {d.cover.credit && <figcaption>{d.cover.credit}</figcaption>}
-      </figure>
+    <div class="container glance" aria-label="At a glance">
+      <div class="gtile" style="--c:#c94f0b;--s:#fde1cc"><Icon name="pin" size={22} /><span>Location</span><strong>{formatLocation(d)}</strong></div>
+      <div class="gtile" style="--c:#0e7c7b;--s:#d3efec"><Icon name="map" size={22} /><span>Region</span><strong>{d.region}</strong></div>
+      <div class="gtile" style="--c:#3a3f9a;--s:#e0e2fb"><Icon name="calendar" size={22} /><span>Itinerary</span><strong>{hasItinerary ? `${d.itinerary.length} days` : 'Highlights'}</strong></div>
+      <div class="gtile" style="--c:#c23a62;--s:#fbd9e4"><Icon name="info" size={22} /><span>Visitor info</span><strong>{d.practical.verified ? 'Verified' : 'Check before you go'}</strong></div>
     </div>
 
     <div class="container place__layout">
@@ -82,20 +87,20 @@ const toc = [
           <p class="lede place__intro">{d.intro}</p>
         </section>
 
-        <section id="location" class="place__section">
-          <h2>Location</h2>
+        <section id="location" class="place__section" style="--c:#0e7c7b;--s:#d3efec">
+          <h2><span class="hico"><Icon name="map" size={20} /></span>Location</h2>
           <PlaceLocation name={d.title} address={d.address} location={formatLocation(d)} coordinates={d.coordinates} />
         </section>
 
-        <section id="history" class="place__section">
-          <h2>History &amp; cultural context</h2>
+        <section id="history" class="place__section" style="--c:#c94f0b;--s:#fde1cc">
+          <h2><span class="hico"><Icon name="pen" size={20} /></span>History &amp; cultural context</h2>
           <p>{d.history}</p>
         </section>
 
         {
           d.significance && (
-            <section id="significance" class="place__section">
-              <h2>Faith &amp; tradition</h2>
+            <section id="significance" class="place__section" style="--c:#c23a62;--s:#fbd9e4">
+              <h2><span class="hico"><Icon name="heart" size={20} /></span>Faith &amp; tradition</h2>
               <p>{d.significance}</p>
             </section>
           )
@@ -103,9 +108,9 @@ const toc = [
 
         {
           hasItinerary ? (
-            <section id="see" class="place__section">
+            <section id="see" class="place__section" style="--c:#3a3f9a;--s:#e0e2fb">
               <span id="itinerary" class="anchor-offset"></span>
-              <h2>Suggested itinerary</h2>
+              <h2><span class="hico"><Icon name="route" size={20} /></span>Suggested itinerary</h2>
               <PlaceItinerary days={days} note={d.itineraryNote} />
             </section>
           ) : (
@@ -126,22 +131,22 @@ const toc = [
           )
         }
 
-        <section id="hotels" class="place__section">
-          <h2>Where to stay</h2>
+        <section id="hotels" class="place__section" style="--c:#0e7c7b;--s:#d3efec">
+          <h2><span class="hico"><Icon name="bed" size={20} /></span>Where to stay</h2>
           <PlaceStay city={city} fileId={place.id} stay={d.stay} />
         </section>
 
         {
           d.transport.length > 0 && (
-            <section id="transport" class="place__section">
-              <h2>Transportation</h2>
+            <section id="transport" class="place__section" style="--c:#a86a08;--s:#fcebbd">
+              <h2><span class="hico"><Icon name="train" size={20} /></span>Transportation</h2>
               <PlaceTransport city={city} coordinates={d.coordinates} transport={d.transport} />
             </section>
           )
         }
 
-        <section id="visit" class="place__section visit">
-          <h2>Plan your visit</h2>
+        <section id="visit" class="place__section visit" style="--c:#c94f0b;--s:#fde1cc">
+          <h2><span class="hico"><Icon name="calendar" size={20} /></span>Plan your visit</h2>
           <div class:list={['visit__status', { 'is-verified': d.practical.verified }]}>
             <Icon name={d.practical.verified ? 'check' : 'info'} size={18} />
             <p>
@@ -172,8 +177,8 @@ const toc = [
 
         {
           d.etiquette.length > 0 && (
-            <section id="etiquette" class="place__section">
-              <h2>Responsible travel &amp; local etiquette</h2>
+            <section id="etiquette" class="place__section" style="--c:#3d7a3a;--s:#dbeed6">
+              <h2><span class="hico"><Icon name="leaf" size={20} /></span>Responsible travel &amp; local etiquette</h2>
               <ul class="etiquette">
                 {d.etiquette.map((e) => (
                   <li>
@@ -247,266 +252,102 @@ const toc = [
 </BaseLayout>
 
 <style>
-  .place__header {
-    padding-top: clamp(2rem, 5vw, 3.5rem);
-    padding-bottom: 2rem;
-    max-width: 900px;
-    text-align: center;
-  }
-  .back-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    margin-bottom: 2rem;
-    font-size: 0.9rem;
-    color: var(--ink-soft);
-    text-decoration: none;
-  }
-  .back-link:hover {
-    color: var(--saffron-deep);
-  }
-  .place__header .tag {
-    display: block;
-    text-decoration: none;
-    margin-bottom: 0.9rem;
-  }
-  .place__header h1 {
-    font-size: var(--step-5);
-    margin-bottom: 0.4em;
-  }
-  .quick {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.5rem;
-    margin-top: 1.4rem;
-  }
-  .quick :global(svg) {
-    color: var(--saffron);
-  }
-  .place__loc {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    color: var(--ink-soft);
-    margin: 0;
-  }
-  .place__cover {
-    margin: 0 0 clamp(2.5rem, 5vw, 4rem);
-    border-radius: calc(var(--radius) * 1.4);
-    overflow: hidden;
-  }
-  @media (max-width: 640px) {
-    .place__cover :global(.cover) {
-      aspect-ratio: 4 / 3;
-    }
-  }
-  .place__cover figcaption {
-    font-size: 0.85rem;
-    color: var(--ink-faint);
-    padding: 0.6rem 0.2rem 0;
-  }
-  .place__layout {
-    display: grid;
-    gap: 3rem;
-    padding-bottom: clamp(3rem, 7vw, 5rem);
-  }
-  @media (min-width: 980px) {
-    .place__layout {
-      grid-template-columns: minmax(0, 1fr) 300px;
-      gap: 5rem;
-    }
-  }
-  .place__main {
-    max-width: var(--max-prose);
-  }
-  .place__section {
-    padding-top: 2.5rem;
-  }
-  .place__section:first-of-type {
-    padding-top: 1.75rem;
-  }
-  .place__section h2 {
-    font-size: var(--step-3);
-  }
-  .place__section > p {
-    font-size: 1.08rem;
-    color: #3d3832;
-  }
-  .place__section > .place__intro {
-    font-family: var(--font-sans);
-    font-size: var(--step-1);
-    line-height: 1.7;
-    color: var(--ink);
-  }
+  .place { position: relative; background:
+    radial-gradient(circle at 100% 38rem, rgba(245,166,35,.16), transparent 22rem),
+    radial-gradient(circle at 0% 90rem, rgba(14,124,123,.12), transparent 24rem),
+    radial-gradient(circle at 100% 150rem, rgba(194,58,98,.12), transparent 24rem); }
 
-  .highlights {
-    list-style: none;
-    margin: 1.5rem 0 0;
-    padding: 0;
-    display: grid;
-    gap: 1rem;
-  }
-  @media (min-width: 640px) {
-    .highlights {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-  .highlights li {
-    padding: 1.4rem 1.5rem;
-    border-radius: var(--radius);
-    background: var(--white);
-    border: 1px solid var(--line);
-  }
-  .highlights__num {
-    font-size: 0.76rem;
-    letter-spacing: 0.18em;
-    color: var(--saffron);
-    font-weight: 600;
-  }
-  .highlights h3 {
-    font-size: 1.45rem;
-    margin: 0.35rem 0 0.4rem;
-  }
-  .highlights p {
-    margin: 0;
-    font-size: 0.95rem;
-    color: var(--ink-soft);
-  }
+  /* HERO */
+  .hero { position: relative; isolation: isolate; color: #fff; min-height: clamp(30rem, 78vh, 40rem); display: flex; align-items: flex-end; overflow: hidden; }
+  .hero__media { position: absolute; inset: 0; z-index: -2; }
+  .hero__media :global(.cover), .hero__media :global(img) { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
+  .hero__shade { position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(180deg, rgba(20,10,30,.55) 0%, rgba(20,10,30,.1) 30%, rgba(60,20,20,.55) 70%, rgba(40,12,24,.88) 100%),
+      linear-gradient(120deg, rgba(201,79,11,.45), rgba(194,58,98,.3) 55%, rgba(58,63,154,.35)); }
+  .hero__inner { padding-top: 7rem; padding-bottom: clamp(5rem, 9vw, 6.5rem); text-align: left; }
+  .hero__back { display: flex; width: fit-content; gap: .4rem; align-items: center; margin-bottom: 1.4rem; font-size: .9rem; color: rgba(255,255,255,.9); text-decoration: none; }
+  .hero__back:hover { color: #fff; text-decoration: underline; }
+  .hero__tag { display: inline-block; padding: .35rem .95rem; margin-bottom: .8rem; border-radius: 999px; background: var(--sunrise); color: #fff; font-weight: 600; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+  .hero h1 { font-size: clamp(3.6rem, 11vw, 7.5rem); line-height: 1; margin: 0 0 .15em; color: #fff; text-shadow: 0 4px 30px rgba(0,0,0,.45); }
+  .hero__loc { display: inline-flex; align-items: center; gap: .4rem; margin: 0; font-weight: 500; color: var(--marigold); }
+  .hero__excerpt { max-width: 38rem; margin: .8rem 0 0; font-family: var(--font-sans); font-size: var(--step-1); color: rgba(255,255,255,.95); }
+  .quick { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.6rem; }
+  .qpill { display: inline-flex; align-items: center; gap: .45rem; padding: .55rem 1.05rem; border-radius: 999px; background: var(--c); color: #fff; font-weight: 600; font-size: .9rem; text-decoration: none; box-shadow: 0 6px 16px rgba(0,0,0,.28); transition: transform .2s; }
+  .qpill:hover { transform: translateY(-3px); }
+  .qpill :global(svg) { color: #fff; }
 
-  .visit__status {
-    display: flex;
-    gap: 0.7rem;
-    align-items: flex-start;
-    padding: 0.9rem 1.1rem;
-    margin: 1.2rem 0 1.5rem;
-    border-radius: var(--radius-sm);
-    background: #f4efe4;
-    border-left: 3px solid var(--gold);
-    font-size: 0.9rem;
-    color: var(--ink-soft);
-  }
-  .visit__status.is-verified {
-    background: var(--sage-soft);
-    border-left-color: var(--sage);
-  }
-  .visit__status :global(svg) {
-    flex: none;
-    margin-top: 0.2rem;
-  }
-  .visit__status p {
-    margin: 0;
-  }
-  .visit__list {
-    margin: 0;
-    border-top: 1px solid var(--line);
-  }
-  .visit__row {
-    display: grid;
-    gap: 0.35rem;
-    padding: 1.1rem 0;
-    border-bottom: 1px solid var(--line);
-  }
-  @media (min-width: 640px) {
-    .visit__row {
-      grid-template-columns: 210px 1fr;
-      gap: 1.5rem;
-    }
-  }
-  .visit__row dt {
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-    font-weight: 600;
-    font-size: 0.92rem;
-    color: var(--ink);
-  }
-  .visit__row dt :global(svg) {
-    color: var(--saffron);
-  }
-  .visit__row dd {
-    margin: 0;
-    color: var(--ink-soft);
-  }
+  /* GLANCE TILES */
+  .glance { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-top: -3.2rem; }
+  @media (min-width: 820px) { .glance { grid-template-columns: repeat(4, 1fr); gap: 1rem; } }
+  .gtile { display: grid; gap: .15rem; padding: 1.1rem 1.2rem; border-radius: 1.1rem; background: var(--s); border: 2px solid #fff; box-shadow: 0 14px 34px rgba(80,30,10,.18); }
+  .gtile :global(svg) { color: var(--c); margin-bottom: .3rem; }
+  .gtile span { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--c); }
+  .gtile strong { font-size: .98rem; line-height: 1.25; color: var(--ink); }
 
-  .etiquette {
-    list-style: none;
-    padding: 0;
-    margin: 1.2rem 0 0;
-    display: grid;
-    gap: 0.9rem;
-  }
-  .etiquette li {
-    display: flex;
-    gap: 0.8rem;
-    align-items: flex-start;
-    color: #3d3832;
-  }
-  .etiquette :global(svg) {
-    flex: none;
-    margin-top: 0.3rem;
-    color: var(--sage);
-  }
+  .place__layout { display: grid; gap: 3rem; padding-top: 2rem; padding-bottom: clamp(3rem, 7vw, 5rem); }
+  @media (min-width: 980px) { .place__layout { grid-template-columns: minmax(0, 1fr) 300px; gap: 4rem; } }
+  .place__main { max-width: var(--max-prose); }
+  .place__section { padding-top: 2.8rem; --c: var(--saffron); --s: #fde1cc; scroll-margin-top: 5rem; }
+  .place__section:first-of-type { padding-top: 1.5rem; }
+  .place__section h2 { display: flex; align-items: center; gap: .8rem; font-size: var(--step-3); margin-bottom: 1.1rem; position: relative; padding-bottom: .7rem; }
+  .place__section h2::after { content: ''; position: absolute; left: 0; bottom: 0; width: 4.5rem; height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--c), transparent); }
+  .hico { flex: none; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--c); color: #fff; box-shadow: 0 6px 14px color-mix(in srgb, var(--c) 40%, transparent); }
+  .place__section > p { font-size: 1.08rem; color: #3d3832; }
+  .place__section > .place__intro { padding: 1.6rem 1.8rem; border-radius: 1.4rem; background: linear-gradient(135deg, #fff3e0, #fde1cc 55%, #fbd9e4); border: 2px solid #fff; box-shadow: 0 12px 30px rgba(201,79,11,.14); font-family: var(--font-sans); font-size: var(--step-1); line-height: 1.7; color: var(--ink); }
 
-  .place__aside {
-    display: grid;
-    gap: 1.25rem;
-    align-content: start;
-  }
-  @media (min-width: 980px) {
-    .place__aside {
-      position: sticky;
-      top: calc(var(--header-h) + 1.5rem);
-      padding-top: 1.75rem;
-    }
-  }
-  .aside-card {
-    padding: 1.5rem;
-    border-radius: var(--radius);
-    background: var(--white);
-    border: 1px solid var(--line);
-  }
-  .aside-card__title {
-    font: 600 0.72rem/1 var(--font-sans);
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    margin: 0 0 1.1rem;
-  }
-  .aside-card dl {
-    margin: 0;
-    display: grid;
-    gap: 0.9rem;
-  }
-  .aside-card dt {
-    font-size: 0.82rem;
-    color: var(--ink-faint);
-  }
-  .aside-card dd {
-    margin: 0;
-    font-weight: 500;
-    font-size: 0.95rem;
-  }
-  .toc ol {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 0.2rem;
-  }
-  .toc a {
-    display: block;
-    padding: 0.35rem 0;
-    font-size: 0.93rem;
-    color: var(--ink-soft);
-    text-decoration: none;
-  }
-  .toc a:hover {
-    color: var(--saffron-deep);
-  }
-  @media (max-width: 979px) {
-    .toc {
-      display: none;
-    }
-  }
+  .highlights { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 1rem; }
+  @media (min-width: 640px) { .highlights { grid-template-columns: 1fr 1fr; } }
+  .highlights li { padding: 1.4rem 1.5rem; border-radius: var(--radius); background: var(--s); border-top: 4px solid var(--c); }
+  .highlights__num { font-size: .76rem; letter-spacing: .18em; color: var(--c); font-weight: 700; }
+  .highlights h3 { font-size: 1.45rem; margin: .35rem 0 .4rem; }
+  .highlights p { margin: 0; font-size: .95rem; color: var(--ink-soft); }
+
+  .visit__status { display: flex; gap: .7rem; align-items: flex-start; padding: .9rem 1.1rem; margin: 0 0 1.4rem; border-radius: var(--radius-sm); background: #fcebbd; border-left: 4px solid var(--marigold); font-size: .9rem; color: var(--ink-soft); }
+  .visit__status.is-verified { background: #dbeed6; border-left-color: var(--leaf); }
+  .visit__status :global(svg) { flex: none; margin-top: .2rem; }
+  .visit__status p { margin: 0; }
+  .visit__list { margin: 0; display: grid; gap: .8rem; }
+  .visit__row { display: grid; gap: .35rem; padding: 1.1rem 1.2rem; border-radius: 1rem; background: var(--white); border: 1px solid var(--line); border-left: 5px solid var(--rc, var(--saffron)); }
+  .visit__row:nth-child(1) { --rc: #3a3f9a; } .visit__row:nth-child(2) { --rc: #0e7c7b; } .visit__row:nth-child(3) { --rc: #a86a08; } .visit__row:nth-child(4) { --rc: #c23a62; }
+  @media (min-width: 640px) { .visit__row { grid-template-columns: 210px 1fr; gap: 1.5rem; } }
+  .visit__row dt { display: flex; align-items: center; gap: .55rem; font-weight: 700; font-size: .92rem; color: var(--ink); }
+  .visit__row dt :global(svg) { color: var(--rc); }
+  .visit__row dd { margin: 0; color: var(--ink-soft); }
+
+  .etiquette { list-style: none; padding: 0; margin: 1.2rem 0 0; display: grid; gap: .8rem; }
+  @media (min-width: 640px) { .etiquette { grid-template-columns: 1fr 1fr; } }
+  .etiquette li { display: flex; gap: .8rem; align-items: flex-start; padding: 1rem 1.1rem; border-radius: 1rem; background: var(--s); color: #3d3832; }
+  .etiquette :global(svg) { flex: none; margin-top: .25rem; color: var(--c); }
+
+  .place__aside { display: grid; gap: 1.25rem; align-content: start; }
+  @media (min-width: 980px) { .place__aside { position: sticky; top: calc(var(--header-h) + 1.5rem); padding-top: 1.75rem; } }
+  .aside-card { padding: 1.4rem; border-radius: 1.2rem; background: var(--white); border: 1px solid var(--line); box-shadow: 0 10px 26px rgba(80,30,10,.08); }
+  .aside-card:first-child { background: linear-gradient(160deg, #fff3e0, #fbd9e4); }
+  .aside-card__title { font: 700 .72rem/1 var(--font-sans); letter-spacing: .18em; text-transform: uppercase; color: var(--saffron-deep); margin: 0 0 1.1rem; }
+  .aside-card dl { margin: 0; display: grid; gap: .9rem; }
+  .aside-card dt { font-size: .82rem; color: var(--ink-faint); }
+  .aside-card dd { margin: 0; font-weight: 600; font-size: .95rem; }
+  .toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .25rem; }
+  .toc a { display: block; padding: .45rem .8rem; border-radius: 999px; font-size: .93rem; color: var(--ink-soft); text-decoration: none; transition: background .2s, color .2s; }
+  .toc a:hover { color: var(--saffron-deep); background: var(--paper-2); }
+  .toc a.is-active { background: var(--sunrise); color: #fff; font-weight: 600; }
+  @media (max-width: 979px) { .toc { display: none; } }
+  @media (max-width: 640px) { .hero__inner { padding-top: 6rem; } }
 </style>
+
+<script>
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.toc a'));
+  const map = new Map(links.map((a) => [a.getAttribute('href')!.slice(1), a]));
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          links.forEach((l) => l.classList.remove('is-active'));
+          map.get(e.target.id)?.classList.add('is-active');
+        }
+      });
+    },
+    { rootMargin: '-20% 0px -65% 0px' }
+  );
+  map.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+</script>

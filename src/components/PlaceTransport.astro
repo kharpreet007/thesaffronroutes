@@ -19,7 +19,7 @@ const links = [
 <ul class="modes">
   {
     transport.map((t) => (
-      <li>
+      <li class={`m-${t.mode}`}>
         <span class="modes__icon">
           <Icon name={icons[t.mode]} size={22} />
         </span>
@@ -63,9 +63,14 @@ const links = [
     gap: 1rem;
     padding: 1.3rem 1.4rem;
     border-radius: var(--radius);
-    background: var(--white);
-    border: 1px solid var(--line);
+    background: var(--ms);
+    border: 2px solid #fff;
+    box-shadow: 0 8px 20px rgba(80, 30, 10, 0.08);
   }
+  .m-air { --mc: #3a3f9a; --ms: #e0e2fb; }
+  .m-rail { --mc: #0e7c7b; --ms: #d3efec; }
+  .m-road { --mc: #a86a08; --ms: #fcebbd; }
+  .m-local { --mc: #c23a62; --ms: #fbd9e4; }
   .modes__icon {
     flex: none;
     display: grid;
@@ -73,8 +78,8 @@ const links = [
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    background: var(--sage-soft);
-    color: var(--sage);
+    background: var(--mc);
+    color: #fff;
   }
   .modes h3 {
     font-size: 1.35rem;

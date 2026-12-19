@@ -75,8 +75,14 @@ const { days, note } = Astro.props;
     padding: 1.5rem;
     border-radius: var(--radius);
     background: var(--white);
-    border: 1px solid var(--line);
+    border: 2px solid var(--dc);
+    border-left-width: 8px;
+    box-shadow: 0 10px 26px rgba(80, 30, 10, 0.08);
   }
+  .itin__day:nth-child(4n + 1) { --dc: #c94f0b; }
+  .itin__day:nth-child(4n + 2) { --dc: #0e7c7b; }
+  .itin__day:nth-child(4n + 3) { --dc: #c23a62; }
+  .itin__day:nth-child(4n + 4) { --dc: #3a3f9a; }
   @media (min-width: 640px) {
     .itin__day {
       grid-template-columns: 170px 1fr;
@@ -101,7 +107,7 @@ const { days, note } = Astro.props;
     font-family: var(--font-serif);
     font-size: 2rem;
     line-height: 1;
-    color: var(--saffron-deep);
+    color: var(--dc);
   }
   .itin__count {
     font-size: 0.82rem;
@@ -142,7 +148,7 @@ const { days, note } = Astro.props;
     width: 11px;
     height: 11px;
     border-radius: 50%;
-    background: var(--saffron);
+    background: var(--dc);
     box-shadow: 0 0 0 4px #f6e6d4;
   }
   .itin__stops h3 {
@@ -158,16 +164,16 @@ const { days, note } = Astro.props;
     padding: 0.3rem 0.85rem;
     border: 1px solid var(--line);
     border-radius: 999px;
-    background: var(--paper);
-    color: var(--saffron-deep);
+    background: var(--dc);
+    border-color: var(--dc);
+    color: #fff;
     font: 600 0.85rem/1 var(--font-sans);
     cursor: pointer;
     transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
   }
   .itin__btn:hover {
-    background: var(--saffron);
-    border-color: var(--saffron);
-    color: var(--white);
+    filter: brightness(1.12);
+    transform: translateY(-2px);
   }
   .itin__stops p {
     margin: 0.25rem 0 0;
