@@ -30,7 +30,8 @@
   --white: #fffdf9;
 
   /* Type */
-  --font-serif: 'Cormorant Garamond', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-display: 'Dancing Script', 'Segoe Script', 'Bradley Hand', 'Apple Chancery', cursive;
+  --font-serif: var(--font-display);
   --font-sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --step--1: clamp(0.84rem, 0.82rem + 0.1vw, 0.9rem);
@@ -88,9 +89,9 @@ h2,
 h3,
 h4 {
   font-family: var(--font-serif);
-  font-weight: 500;
-  line-height: 1.12;
-  letter-spacing: -0.01em;
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: 0;
   margin: 0 0 0.5em;
   color: var(--ink);
   text-wrap: balance;
@@ -483,7 +484,7 @@ a:hover {
   border-left: 2px solid var(--saffron);
   font-family: var(--font-serif);
   font-size: var(--step-2);
-  font-style: italic;
+  font-style: normal;
   line-height: 1.4;
   color: var(--ink);
 }

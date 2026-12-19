@@ -13,14 +13,11 @@ const places = (await getPlaces()).slice(0, 6);
 const stories = await getStories();
 const featuredStories = [...stories.filter((s) => s.data.featured), ...stories.filter((s) => !s.data.featured)].slice(0, 4);
 const [leadStory, ...moreStories] = featuredStories;
-// One colour per pillar: [main, soft background]
+// One colour per theme: [main, soft background]
 const hues = [
   ['#c94f0b', '#fde1cc'],
   ['#0e7c7b', '#d3efec'],
-  ['#3a3f9a', '#e0e2fb'],
-  ['#a86a08', '#fcebbd'],
   ['#c23a62', '#fbd9e4'],
-  ['#3d7a3a', '#dbeed6'],
 ];
 ---
 <BaseLayout>
@@ -95,13 +92,13 @@ const hues = [
     </div>
   </section>
 
-  <!-- B2. Content pillars -->
+  <!-- B2. Content themes -->
   <section class="section pillars" aria-labelledby="pillars-title">
     <div class="container">
       <div class="section-head reveal">
         <div>
           <span class="eyebrow">What you'll find here</span>
-          <h2 id="pillars-title">Six ways into a place</h2>
+          <h2 id="pillars-title">Three ways into a place</h2>
           <p>The same destination, seen through different lenses.</p>
         </div>
       </div>
@@ -110,10 +107,18 @@ const hues = [
           pillars.map((p, i) => (
             <li class="reveal">
               <a href={`/stories/?category=${slugify(p.title)}`} style={`--c: ${hues[i][0]}; --c-soft: ${hues[i][1]}`}>
-                <span class="pillars__icon"><Icon name={p.icon} size={22} /></span>
-                <h3>{p.title}</h3>
-                <p>{p.text}</p>
-                <span class="pillars__more">Read stories <Icon name="arrow-right" size={15} /></span>
+                <span class="pillars__media">
+                  <img src={p.image} alt={p.alt} loading="lazy" decoding="async" width="1200" height="900" />
+                  <span class="pillars__icon"><Icon name={p.icon} size={22} /></span>
+                </span>
+                <span class="pillars__body">
+                  <h3>{p.title}</h3>
+                  <p>{p.text}</p>
+                  <span class="pillars__topics">
+                    {p.topics.map((t) => <span>{t}</span>)}
+                  </span>
+                  <span class="pillars__more">Read stories <Icon name="arrow-right" size={15} /></span>
+                </span>
               </a>
             </li>
           ))
@@ -288,7 +293,7 @@ const hues = [
   .hero h1 {
     max-width: 19ch;
     font-size: clamp(2.7rem, 1.2rem + 3.9vw, 4.6rem);
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1.04;
     margin-bottom: 1.5rem;
   }
@@ -300,7 +305,7 @@ const hues = [
   .hero h1 em {
     position: relative;
     display: inline-block;
-    font-style: italic;
+    font-style: normal;
     padding-right: 0.08em;
     background: var(--sunrise);
     -webkit-background-clip: text;
@@ -449,7 +454,7 @@ const hues = [
   .hero__quote blockquote {
     margin: 0;
     font-family: var(--font-serif);
-    font-style: italic;
+    font-style: normal;
     font-size: clamp(1.05rem, 0.9rem + 0.7vw, 1.4rem);
     line-height: 1.35;
     color: var(--ink-soft);
@@ -521,7 +526,7 @@ const hues = [
     margin: 1.4rem 0 0;
     text-align: center;
     font-family: var(--font-serif);
-    font-style: italic;
+    font-style: normal;
     font-size: 1.25rem;
     color: var(--ink-soft);
   }
@@ -589,14 +594,14 @@ const hues = [
       #fdeedd;
   }
 
-  /* Content pillars */
+  /* Content themes */
   .pillars__grid {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
-    gap: 1.1rem;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 1.4rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
   }
   .pillars__grid li {
     display: flex;
@@ -605,45 +610,84 @@ const hues = [
     flex: 1;
     display: flex;
     flex-direction: column;
-    padding: 1.7rem 1.6rem 1.5rem;
+    overflow: hidden;
     border-radius: var(--radius);
     background: var(--white);
     border: 1px solid var(--line);
-    border-top: 5px solid var(--c);
+    border-bottom: 5px solid var(--c);
     color: inherit;
     text-decoration: none;
-    transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), background 0.3s var(--ease);
+    transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
   }
   .pillars__grid a:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 18px 36px -18px var(--c);
-    background: linear-gradient(180deg, var(--c-soft), var(--white) 60%);
+    transform: translateY(-5px);
+    box-shadow: 0 22px 40px -20px var(--c);
+  }
+  .pillars__media {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--c-soft);
+  }
+  .pillars__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1s var(--ease);
+  }
+  .pillars__grid a:hover .pillars__media img {
+    transform: scale(1.05);
   }
   .pillars__icon {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
     display: grid;
     place-items: center;
     width: 46px;
     height: 46px;
-    margin-bottom: 1.1rem;
     border-radius: 50%;
-    background: var(--c-soft);
+    background: var(--white);
     color: var(--c);
+    box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.4);
+  }
+  .pillars__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 1.4rem 1.5rem 1.5rem;
   }
   .pillars__grid h3 {
-    font-size: 1.65rem;
+    font-size: 2rem;
     margin: 0 0 0.4rem;
+    color: var(--c);
   }
   .pillars__grid p {
-    margin: 0 0 1.1rem;
+    margin: 0 0 1rem;
     color: var(--ink-soft);
-    font-size: 0.97rem;
+    font-size: 0.98rem;
+  }
+  .pillars__topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1.2rem;
+  }
+  .pillars__topics span {
+    padding: 0.22rem 0.7rem;
+    border-radius: 999px;
+    background: var(--c-soft);
+    color: #3a2f28;
+    font-size: 0.8rem;
+    font-weight: 500;
   }
   .pillars__more {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
     margin-top: auto;
-    font-size: 0.88rem;
+    font-size: 0.92rem;
     font-weight: 600;
     color: var(--c);
   }
@@ -683,8 +727,8 @@ const hues = [
   .reflection h2 {
     color: var(--white);
     font-size: clamp(2.4rem, 1.3rem + 4.4vw, 5rem);
-    font-weight: 400;
-    font-style: italic;
+    font-weight: 600;
+    font-style: normal;
     margin-bottom: 0.4em;
   }
   .reflection h2 span:nth-child(2) { color: #ffd27a; }

@@ -83,39 +83,33 @@ export const placeCategories = [
 ] as const;
 
 /**
- * The six content pillars. Each one is also a story category, so every story belongs to exactly one.
- * `icon` is one of the names in src/components/Icon.astro.
+ * The three content themes. Each one is also a story category, so every story belongs to exactly one.
+ * `icon` is one of the names in src/components/Icon.astro; `image` lives in /public/images/themes/.
  */
 export const pillars = [
   {
-    title: 'The Destination Edit',
+    title: 'Destinations & Culture',
     icon: 'pin',
-    text: 'Cities, villages, countries, neighbourhoods and underrated destinations.',
+    text: 'Cities, villages and underrated destinations, plus the food, traditions, people and markets that make them feel alive.',
+    topics: ['Cities & villages', 'Food & traditions', 'People & markets'],
+    image: '/images/themes/destinations-culture.jpg',
+    alt: 'A temple lit in pink and gold at night, seen across a wide tiled plaza',
   },
   {
-    title: 'Local Culture',
-    icon: 'users',
-    text: 'Food, traditions, people, lifestyle, local markets and everyday experiences.',
-  },
-  {
-    title: 'Design & Heritage',
+    title: 'Design & Experiences',
     icon: 'camera',
-    text: 'Architecture, museums, old towns, art, crafts and cultural history.',
+    text: 'Architecture, museums, crafts and old towns, plus the cafes, stays and local experiences worth planning a day around.',
+    topics: ['Architecture & heritage', 'Cafes & stays', 'Things to do'],
+    image: '/images/themes/design-experiences.jpg',
+    alt: 'A white marble temple with carved towers and dark inscribed panels at dusk',
   },
   {
-    title: 'The Experience Edit',
-    icon: 'sun',
-    text: 'Cafes, stays, restaurants, local experiences, shopping and unique things to do.',
-  },
-  {
-    title: 'Travel Intelligence',
-    icon: 'route',
-    text: 'Itineraries, budgets, transport, travel planning, mistakes and useful tips.',
-  },
-  {
-    title: 'Personal Travel Diaries',
+    title: 'Guides & Diaries',
     icon: 'pen',
-    text: 'Experiences, observations, unexpected moments and stories from the road.',
+    text: 'Itineraries, budgets and useful tips, alongside personal stories and observations from the road.',
+    topics: ['Itineraries & budgets', 'Travel tips', 'Personal diaries'],
+    image: '/images/themes/guides-diaries.jpg',
+    alt: 'A traveller sitting on stone steps by a river at sunset, watching boats drift past temples',
   },
 ] as const;
 

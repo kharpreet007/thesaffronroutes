@@ -6,18 +6,15 @@ An independent travel and culture journal exploring destinations, people, places
 
 Explore the world through experiences, not just sightseeing. The bird in the logo stands for curiosity and freedom. Temples and spirituality are one part of the world to explore, not the whole identity.
 
-## Six content pillars
+## Three content themes
 
-These are also the story categories on the site (`pillars` in `src/config/site.ts`).
+The six original pillars are grouped into three themes. These are also the story categories on the site (`pillars` in `src/config/site.ts`), and each has its own picture on the home page (`public/images/themes/`).
 
-| # | Pillar | Covers | Example idea |
+| Theme | Combines | Covers | Example idea |
 | --- | --- | --- | --- |
-| 01 | The Destination Edit | Cities, villages, countries, neighbourhoods, underrated destinations | 48 hours in Bangkok: where to go, eat and explore |
-| 02 | Local Culture | Food, traditions, people, lifestyle, local markets, everyday experiences | What makes Vietnamese street food culture so special? |
-| 03 | Design & Heritage | Architecture, museums, old towns, art, crafts, cultural history | The architecture that makes Jaipur so distinctive |
-| 04 | The Experience Edit | Cafes, stays, restaurants, local experiences, shopping, unique things to do | A beautiful weekend in Udaipur |
-| 05 | Travel Intelligence | Itineraries, budgets, transport, planning, mistakes, useful tips | How much does a 5-day Vietnam trip actually cost? |
-| 06 | Personal Travel Diaries | Your experiences, observations, unexpected moments, stories | Things I noticed while spending three days in Vrindavan |
+| Destinations & Culture | The Destination Edit + Local Culture | Cities, villages, countries, neighbourhoods, underrated destinations, plus food, traditions, people, markets and everyday experiences | 48 hours in Bangkok: where to go, eat and explore |
+| Design & Experiences | Design & Heritage + The Experience Edit | Architecture, museums, old towns, art and crafts, plus cafes, stays, restaurants, shopping and unique things to do | The architecture that makes Jaipur so distinctive |
+| Guides & Diaries | Travel Intelligence + Personal Travel Diaries | Itineraries, budgets, transport, planning, mistakes and useful tips, plus your experiences, observations and stories | How much does a 5-day Vietnam trip actually cost? |
 
 The example ideas are prompts for future writing, not published articles.
 

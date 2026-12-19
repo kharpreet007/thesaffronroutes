@@ -1,7 +1,7 @@
 ---
 title: A Place for Self-Discovery
 excerpt: "Some places seem to ask a quiet question: who are you when nothing is expected of you? A reflection on travelling to find a little more of yourself."
-category: Personal Travel Diaries
+category: Guides & Diaries
 publishDate: 2026-10-18
 featured: true
 sample: true

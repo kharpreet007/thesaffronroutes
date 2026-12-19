@@ -22,33 +22,37 @@ const usedCategories = storyCategories.filter((c) => stories.some((s) => s.data.
 
   <section class="stories" aria-label="Stories">
     <div class="container">
-      {lead && <div class="stories__lead"><StoryCard story={lead} layout="wide" headingLevel="h2" /></div>}
-
-      {rest.length === 0 && (
-        <p class="stories__soon"><Icon name="feather" /> More stories are on the way.</p>
-      )}
-      <div class="stories__bar" hidden={rest.length === 0}>
-        <h2 class="stories__bar-title">All stories</h2>
-        <div class="stories__chips" role="group" aria-label="Filter stories by category">
-          <button type="button" class="chip" aria-pressed="true" data-story-filter="">All</button>
-          {usedCategories.map((c) => <button type="button" class="chip" aria-pressed="false" data-story-filter={slugify(c)}>{c}</button>)}
+      <div class="stories__bar">
+        <div class="stories__chips" role="group" aria-label="Filter stories by theme">
+          <button type="button" class="chip" aria-pressed="true" data-story-filter="">All stories</button>
+          {storyCategories.map((c) => <button type="button" class="chip" aria-pressed="false" data-story-filter={slugify(c)}>{c}</button>)}
         </div>
       </div>
 
-      <div class="grid grid--3" data-story-grid hidden={rest.length === 0}>
-        {rest.map((s) => <StoryCard story={s} headingLevel="h3" />)}
+      {lead && <div class="stories__lead" data-story-lead><StoryCard story={lead} layout="wide" headingLevel="h2" /></div>}
+
+      {rest.length > 0 && (
+        <div class="grid grid--3" data-story-grid>
+          {rest.map((s) => <StoryCard story={s} headingLevel="h3" />)}
+        </div>
+      )}
+
+      <div class="stories__empty" data-story-empty hidden>
+        <Icon name="feather" />
+        <p data-story-empty-text>No stories in this theme yet. New writing is on its way.</p>
+        <button type="button" class="btn btn--ghost" data-story-filter="">See all stories</button>
       </div>
-      <p class="stories__empty" data-story-empty hidden>
-        <Icon name="feather" /> No stories in this category yet — new writing is on its way.
-      </p>
     </div>
   </section>
 </BaseLayout>
 
 <script>
   const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-story-filter]')];
-  const cards = [...document.querySelectorAll<HTMLElement>('[data-story-grid] [data-story-card]')];
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-story-card]')];
+  const lead = document.querySelector<HTMLElement>('[data-story-lead]');
   const empty = document.querySelector<HTMLElement>('[data-story-empty]');
+  const emptyText = document.querySelector<HTMLElement>('[data-story-empty-text]');
+
   const setCat = (cat: string) => {
     let shown = 0;
     cards.forEach((c) => {
@@ -56,9 +60,22 @@ const usedCategories = storyCategories.filter((c) => stories.some((s) => s.data.
       c.hidden = !match;
       if (match) shown++;
     });
-    chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.storyFilter === cat)));
+    if (lead) lead.hidden = !!cat && lead.querySelector<HTMLElement>('[data-story-card]')?.dataset.category !== cat;
+    chips.forEach((c) => {
+      if (c.closest('[data-story-empty]')) return;
+      c.setAttribute('aria-pressed', String(c.dataset.storyFilter === cat));
+    });
     if (empty) empty.hidden = shown > 0;
+    if (emptyText && cat) {
+      const name = chips.find((c) => c.dataset.storyFilter === cat)?.textContent?.trim() ?? 'this theme';
+      emptyText.textContent = `No stories in ${name} yet. New writing is on its way.`;
+    }
+    const url = new URL(location.href);
+    if (cat) url.searchParams.set('category', cat);
+    else url.searchParams.delete('category');
+    history.replaceState(null, '', url);
   };
+
   chips.forEach((chip) => chip.addEventListener('click', () => setCat(chip.dataset.storyFilter ?? '')));
   const initial = new URLSearchParams(location.search).get('category');
   if (initial && chips.some((c) => c.dataset.storyFilter === initial)) setCat(initial);
@@ -68,62 +85,42 @@ const usedCategories = storyCategories.filter((c) => stories.some((s) => s.data.
   .stories {
     padding-bottom: clamp(4rem, 9vw, 7rem);
   }
-  .stories__lead {
-    padding: clamp(1rem, 3vw, 2rem) 0 clamp(3rem, 6vw, 4.5rem);
-    margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
-    border-bottom: 1px solid var(--line);
-  }
   .stories__bar {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 2.5rem;
-  }
-  .stories__bar-title {
-    font-size: var(--step-3);
-    margin: 0;
+    justify-content: center;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
   }
   .stories__chips {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 0.5rem;
-    overflow-x: auto;
-    max-width: 100%;
-    padding-bottom: 0.25rem;
   }
-  @media (min-width: 720px) {
-    .stories__chips {
-      flex-wrap: wrap;
-    }
+  .stories__lead {
+    padding-bottom: clamp(2.5rem, 5vw, 3.5rem);
   }
-  :global([data-story-card][hidden]) {
+  .stories__lead:not(:last-child) {
+    margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+    border-bottom: 1px solid var(--line);
+  }
+  :global([data-story-card][hidden]),
+  .stories__lead[hidden] {
     display: none !important;
   }
-  .stories__soon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.6rem;
-    color: var(--ink-soft);
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: 1.3rem;
-    margin: 0;
-  }
-  .stories__bar[hidden],
-  [data-story-grid][hidden] {
-    display: none;
-  }
   .stories__empty {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    justify-content: center;
-    padding: 3rem 1rem;
+    display: grid;
+    justify-items: center;
+    gap: 0.8rem;
+    padding: 3.5rem 1rem;
+    text-align: center;
     color: var(--ink-soft);
   }
   .stories__empty[hidden] {
     display: none;
+  }
+  .stories__empty p {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
   }
 </style>
