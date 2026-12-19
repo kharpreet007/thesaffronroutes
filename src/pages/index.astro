@@ -108,7 +108,7 @@ const hues = [
             <li class="reveal">
               <a href={`/stories/?category=${slugify(p.title)}`} style={`--c: ${hues[i][0]}; --c-soft: ${hues[i][1]}`}>
                 <span class="pillars__media">
-                  <img src={p.image} alt={p.alt} loading="lazy" decoding="async" width="1200" height="900" />
+                  <img src={p.image} alt={p.alt} loading="lazy" decoding="async" width="1000" height="1000" />
                   <span class="pillars__icon"><Icon name={p.icon} size={22} /></span>
                 </span>
                 <span class="pillars__body">
@@ -626,7 +626,7 @@ const hues = [
   .pillars__media {
     position: relative;
     display: block;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 1 / 1;
     overflow: hidden;
     background: var(--c-soft);
   }

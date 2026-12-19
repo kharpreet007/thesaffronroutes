@@ -93,7 +93,7 @@ export const pillars = [
     text: 'Cities, villages and underrated destinations, plus the food, traditions, people and markets that make them feel alive.',
     topics: ['Cities & villages', 'Food & traditions', 'People & markets'],
     image: '/images/themes/destinations-culture.jpg',
-    alt: 'A temple lit in pink and gold at night, seen across a wide tiled plaza',
+    alt: 'A quiet riverside street at sunset, with yellow houses, glowing lanterns, bougainvillea and wooden boats on the water',
   },
   {
     title: 'Design & Experiences',
@@ -101,7 +101,7 @@ export const pillars = [
     text: 'Architecture, museums, crafts and old towns, plus the cafes, stays and local experiences worth planning a day around.',
     topics: ['Architecture & heritage', 'Cafes & stays', 'Things to do'],
     image: '/images/themes/design-experiences.jpg',
-    alt: 'A white marble temple with carved towers and dark inscribed panels at dusk',
+    alt: 'A carved sandstone archway framing a pink palace courtyard under a bright blue sky',
   },
   {
     title: 'Guides & Diaries',
@@ -109,7 +109,7 @@ export const pillars = [
     text: 'Itineraries, budgets and useful tips, alongside personal stories and observations from the road.',
     topics: ['Itineraries & budgets', 'Travel tips', 'Personal diaries'],
     image: '/images/themes/guides-diaries.jpg',
-    alt: 'A traveller sitting on stone steps by a river at sunset, watching boats drift past temples',
+    alt: 'A wooden desk with a world map, a vintage camera, sunglasses, a coffee, a passport and a handwritten travel plan checklist',
   },
 ] as const;
 
