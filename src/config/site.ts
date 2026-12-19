@@ -29,8 +29,8 @@ export const site = {
   },
 
   instagram: {
-    handle: '@thespiritualdove',
-    url: 'https://www.instagram.com/thespiritualdove/',
+    handle: '@thesaffronroutes',
+    url: 'https://www.instagram.com/thesaffronroutes/',
   },
 
   // EDITABLE: a public email for collaborations. Leave empty until you have one.
