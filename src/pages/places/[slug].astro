@@ -79,6 +79,14 @@ const toc = [
       <div class="gtile" style="--c:#c23a62;--s:#fbd9e4"><Icon name="info" size={22} /><span>Visitor info</span><strong>{d.practical.verified ? 'Verified' : 'Check before you go'}</strong></div>
     </div>
 
+    <div class="tocbar-wrap">
+      <nav class="container tocbar toc" aria-label="On this page">
+        <ol>
+          {toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}
+        </ol>
+      </nav>
+    </div>
+
     <div class="container place__layout">
       <div class="place__main">
         {d.sample && <SampleNotice kind="place" />}
@@ -92,6 +100,7 @@ const toc = [
           <PlaceLocation name={d.title} address={d.address} location={formatLocation(d)} coordinates={d.coordinates} />
         </section>
 
+        <div class="duo">
         <section id="history" class="place__section" style="--c:#c94f0b;--s:#fde1cc">
           <h2><span class="hico"><Icon name="pen" size={20} /></span>History &amp; cultural context</h2>
           <p>{d.history}</p>
@@ -105,6 +114,7 @@ const toc = [
             </section>
           )
         }
+        </div>
 
         {
           hasItinerary ? (
@@ -192,23 +202,6 @@ const toc = [
         }
       </div>
 
-      <aside class="place__aside" aria-label="Destination summary">
-        <div class="aside-card">
-          <h2 class="aside-card__title">At a glance</h2>
-          <dl>
-            <div><dt>Location</dt><dd>{formatLocation(d)}</dd></div>
-            <div><dt>Region</dt><dd>{d.region}</dd></div>
-            <div><dt>Category</dt><dd>{d.category}</dd></div>
-            <div><dt>Visitor info</dt><dd>{d.practical.verified ? 'Verified' : 'Not yet verified'}</dd></div>
-          </dl>
-        </div>
-        <nav class="aside-card toc" aria-label="On this page">
-          <h2 class="aside-card__title">On this page</h2>
-          <ol>
-            {toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}
-          </ol>
-        </nav>
-      </aside>
     </div>
 
     {
@@ -284,10 +277,16 @@ const toc = [
   .gtile span { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--c); }
   .gtile strong { font-size: .98rem; line-height: 1.25; color: var(--ink); }
 
-  .place__layout { display: grid; gap: 3rem; padding-top: 2rem; padding-bottom: clamp(3rem, 7vw, 5rem); }
-  @media (min-width: 980px) { .place__layout { grid-template-columns: minmax(0, 1fr) 300px; gap: 4rem; } }
+  .place__layout { display: block; padding-top: 1rem; padding-bottom: clamp(3rem, 7vw, 5rem); }
   .place__main { max-width: none; }
-  .place__main .place__section > p { max-width: 72ch; }
+  .duo { display: grid; gap: 0 3rem; }
+  @media (min-width: 900px) { .duo { grid-template-columns: 1fr 1fr; } .duo .place__section { padding-top: 2.8rem; } }
+  .tocbar-wrap { position: sticky; top: var(--header-h, 4.5rem); z-index: 20; margin-top: 1.2rem; padding: .55rem 0; background: rgba(255,249,240,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .tocbar ol { list-style: none; margin: 0; padding: 0; display: flex; gap: .4rem; overflow-x: auto; scrollbar-width: none; }
+  .tocbar li { flex: none; }
+  .tocbar a { display: block; white-space: nowrap; padding: .45rem .95rem; border-radius: 999px; font-size: .9rem; color: var(--ink-soft); text-decoration: none; transition: background .2s, color .2s; }
+  .tocbar a:hover { color: var(--saffron-deep); background: var(--paper-2); }
+  .tocbar a.is-active { background: var(--sunrise); color: #fff; font-weight: 600; }
   .place__section { padding-top: 2.8rem; --c: var(--saffron); --s: #fde1cc; scroll-margin-top: 5rem; }
   .place__section:first-of-type { padding-top: 1.5rem; }
   .place__section h2 { display: flex; align-items: center; gap: .8rem; font-size: var(--step-3); margin-bottom: 1.1rem; position: relative; padding-bottom: .7rem; }
@@ -320,19 +319,6 @@ const toc = [
   .etiquette li { display: flex; gap: .8rem; align-items: flex-start; padding: 1rem 1.1rem; border-radius: 1rem; background: var(--s); color: #3d3832; }
   .etiquette :global(svg) { flex: none; margin-top: .25rem; color: var(--c); }
 
-  .place__aside { display: grid; gap: 1.25rem; align-content: start; }
-  @media (min-width: 980px) { .place__aside { position: sticky; top: calc(var(--header-h) + 1.5rem); padding-top: 1.75rem; } }
-  .aside-card { padding: 1.4rem; border-radius: 1.2rem; background: var(--white); border: 1px solid var(--line); box-shadow: 0 10px 26px rgba(80,30,10,.08); }
-  .aside-card:first-child { background: linear-gradient(160deg, #fff3e0, #fbd9e4); }
-  .aside-card__title { font: 700 .72rem/1 var(--font-sans); letter-spacing: .18em; text-transform: uppercase; color: var(--saffron-deep); margin: 0 0 1.1rem; }
-  .aside-card dl { margin: 0; display: grid; gap: .9rem; }
-  .aside-card dt { font-size: .82rem; color: var(--ink-faint); }
-  .aside-card dd { margin: 0; font-weight: 600; font-size: .95rem; }
-  .toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .25rem; }
-  .toc a { display: block; padding: .45rem .8rem; border-radius: 999px; font-size: .93rem; color: var(--ink-soft); text-decoration: none; transition: background .2s, color .2s; }
-  .toc a:hover { color: var(--saffron-deep); background: var(--paper-2); }
-  .toc a.is-active { background: var(--sunrise); color: #fff; font-weight: 600; }
-  @media (max-width: 979px) { .toc { display: none; } }
   @media (max-width: 640px) { .hero__inner { padding-top: 6rem; } }
 </style>
 
