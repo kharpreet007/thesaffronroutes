@@ -145,22 +145,6 @@ itinerary:
         visit: Keshi Ghat is in the old town on the river. Arrive about half an hour before dusk for the evening aarti. Boat rides are available, so agree the price beforehand.
         matters: Tradition says Krishna defeated the demon Keshi here and then bathed at the ghat. The river and its ghats are central to Vrindavan's sacred landscape.
         expect: Crowds at aarti time, and river water that may be low or unclean depending on the season. Keep your belongings safe and follow local advice on bathing.
-editions:
-  - kind: city
-    title: Exploring the streets of Vrindavan.
-    focus: City life, architecture and everyday scenes.
-  - kind: food
-    title: What to eat when in Vrindavan.
-    focus: Local food, cafes and markets.
-  - kind: architecture
-    title: A closer look at Vrindavan's architecture.
-    focus: Design, craftsmanship and heritage.
-  - kind: local-life
-    title: A day around the Yamuna ghats.
-    focus: People, surroundings and local culture.
-  - kind: diary
-    title: My 48 hours in Vrindavan.
-    focus: Personal experience and discoveries.
 coordinates:
   lat: 27.5806
   lng: 77.7006

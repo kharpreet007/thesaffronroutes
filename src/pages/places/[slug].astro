@@ -9,7 +9,6 @@ import PlaceLocation from '../../components/PlaceLocation.astro';
 import PlaceStay from '../../components/PlaceStay.astro';
 import PlaceTransport from '../../components/PlaceTransport.astro';
 import PlaceItinerary from '../../components/PlaceItinerary.astro';
-import PlaceEditions from '../../components/PlaceEditions.astro';
 import StopViewer from '../../components/StopViewer.astro';
 import { getPlaces, getStories, formatLocation, slugify, buildStops, type Place } from '../../lib/content';
 
@@ -43,7 +42,6 @@ const stops = buildStops(place.id, d.itinerary, d.highlights);
 const days = d.itinerary.map((day) => ({ day: day.day, slug: slugify(day.day), stops: stops.filter((st) => st.day === day.day) }));
 const toc = [
   { id: 'about', label: 'Introduction' },
-  ...(d.editions.length ? [{ id: 'editions', label: 'Ways to explore' }] : []),
   { id: 'location', label: 'Location' },
   { id: 'history', label: 'History & culture' },
   ...(d.significance ? [{ id: 'significance', label: 'Faith & tradition' }] : []),
@@ -83,16 +81,6 @@ const toc = [
         <section id="about" class="place__section">
           <p class="lede place__intro">{d.intro}</p>
         </section>
-
-        {
-          d.editions.length > 0 && (
-            <section id="editions" class="place__section">
-              <h2>More than the main sights</h2>
-              <p>{d.title} is also a living town: its streets, food, buildings and everyday rhythm. Here are five ways to see it.</p>
-              <PlaceEditions editions={d.editions} />
-            </section>
-          )
-        }
 
         <section id="location" class="place__section">
           <h2>Location</h2>
@@ -212,7 +200,7 @@ const toc = [
         <nav class="aside-card toc" aria-label="On this page">
           <h2 class="aside-card__title">On this page</h2>
           <ol>
-            {toc.filter((t) => t.id !== 'see' || d.highlights.length).map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}
+            {toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}
           </ol>
         </nav>
       </aside>

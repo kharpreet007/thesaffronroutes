@@ -20,7 +20,7 @@ The example ideas are prompts for future writing, not published articles.
 
 ## Vrindavan as a contemporary destination
 
-Vrindavan is covered as a living town, not only a spiritual one. Five "edits" appear on its page (`editions` in `src/content/places/vrindavan.md`):
+Vrindavan is covered as a living town, not only a spiritual one. These five "edits" are story ideas to write over time. They are not shown on the Vrindavan page, to keep it short:
 
 1. **The city edit**: "Exploring the streets of Vrindavan." City life, architecture and everyday scenes.
 2. **The food edit**: "What to eat when in Vrindavan." Local food, cafes and markets.
@@ -28,7 +28,7 @@ Vrindavan is covered as a living town, not only a spiritual one. Five "edits" ap
 4. **The local life edit**: "A day around the Yamuna ghats." People, surroundings and local culture.
 5. **The diary edit**: "My 48 hours in Vrindavan." Personal experience and discoveries.
 
-Each card shows "Coming soon" until you publish the story and add `story: <story-file-name>` to the edition, which turns it into a link.
+When one is published, link to it from the Vrindavan page or the Stories page.
 
 ## What social media should feel like
 
