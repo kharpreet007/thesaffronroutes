@@ -76,6 +76,18 @@ const places = defineCollection({
       )
       .default([]),
     itineraryNote: z.string().optional(),
+    // Ways to explore the destination beyond its main sights (city, food, architecture, local life, diary).
+    // Add `story` (a story file name without .md) once the piece is published to link the card to it.
+    editions: z
+      .array(
+        z.object({
+          kind: z.enum(['city', 'food', 'architecture', 'local-life', 'diary']),
+          title: z.string(),
+          focus: z.string(),
+          story: z.string().optional(),
+        })
+      )
+      .default([]),
     // Map pin. Find coordinates by right-clicking the spot in Google Maps.
     coordinates: z.object({ lat: z.number(), lng: z.number() }),
     address: z.string().optional(),
@@ -117,7 +129,7 @@ const stories = defineCollection({
   schema: z.object({
     title: z.string(),
     excerpt: z.string(),
-    category: z.enum(storyCategories),
+    category: z.enum(storyCategories as unknown as [string, ...string[]]),
     publishDate: z.coerce.date(),
     cover,
     featured: z.boolean().default(false),

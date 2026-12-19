@@ -10,30 +10,30 @@ const philosophy = [
   {
     icon: 'compass',
     title: 'Curiosity',
-    text: 'Exploring the world with open eyes and an open mind, and staying willing to be surprised.',
+    text: 'Exploring with open eyes and an open mind, and staying willing to be surprised.',
   },
   {
     icon: 'heart',
-    title: 'Respect for tradition',
-    text: 'Appreciating cultural and spiritual traditions as living practices, not attractions.',
+    title: 'Respect for local culture',
+    text: 'Treating traditions, faiths and communities as living culture, never as a backdrop.',
   },
   {
     icon: 'feather',
-    title: 'The story behind the place',
-    text: 'Looking past the postcard view to the history, people and rituals that give a place its meaning.',
+    title: 'Beyond the postcard',
+    text: 'Looking past the famous view to the streets, food, craft and people behind it.',
   },
   {
     icon: 'sun',
-    title: 'Personal meaning',
-    text: 'Noticing what a journey changes within us, and what we carry home afterwards.',
+    title: 'An independent voice',
+    text: 'Personally observed, honestly written, and clear about what has and has not been verified.',
   },
 ] as const;
 
 const expect = [
-  { icon: 'pin', title: 'Destination guides', text: 'Context, highlights and practical notes for meaningful places.' },
-  { icon: 'pen', title: 'Travel stories', text: 'Personal accounts of journeys, written honestly and slowly.' },
-  { icon: 'leaf', title: 'Reflections', text: 'Essays on stillness, meaning and the lessons that travel offers.' },
-  { icon: 'users', title: 'Culture & traditions', text: 'The rituals, crafts, festivals and communities that shape a place.' },
+  { icon: 'pin', title: 'Destination guides', text: 'Itineraries, maps, stays and transport for places worth the trip.' },
+  { icon: 'users', title: 'Local culture', text: 'Food, markets, traditions and the people who make a place feel alive.' },
+  { icon: 'camera', title: 'Design & heritage', text: 'Architecture, old towns, crafts and cultural history, looked at closely.' },
+  { icon: 'pen', title: 'Personal travel diaries', text: 'Observations, unexpected moments and stories from the road.' },
 ] as const;
 
 const principles = [
@@ -42,14 +42,14 @@ const principles = [
   'Support local guides, homestays, makers and small businesses.',
   'Travel lightly: reduce waste, avoid single-use plastics, and leave places as they were found.',
   'Share practical information only after checking it, and say clearly when something is unverified.',
-  'Write about sacred places and beliefs with humility, without speaking over the communities they belong to.',
+  'Write about faiths, traditions and communities with humility, without speaking over the people they belong to.',
 ];
 ---
-<BaseLayout title="About" description="The philosophy behind The Saffron Routes: travelling with curiosity, respecting traditions, and finding meaning in the journey.">
+<BaseLayout title="About" description="An independent travel and culture journal exploring destinations, people, places, design, food and experiences around the world.">
   <PageHero
     eyebrow="About"
-    title="A Journey Beyond Places"
-    lede="The Saffron Routes is a travel and spirituality journal about exploring the world with curiosity, respecting the traditions we encounter, and finding meaning in the journeys we take."
+    title="A different way to see the world"
+    lede="The Saffron Routes is an independent travel and culture journal exploring destinations, people, places, design, food and experiences around the world."
   />
 
   <!-- Author introduction -->
@@ -71,13 +71,11 @@ const principles = [
         <span class="eyebrow">{site.authorTitle}</span>
         <h2 id="author-title">{site.authorName ? `Hello, I’m ${site.authorName}` : 'Hello, and welcome'}</h2>
         <p class="lede">
-          This is a space for journeys that go a little deeper: to sacred places, heritage towns, quiet landscapes, and the stories
-          that live within them.
+          This is a space for travel that goes beyond sightseeing: the streets, food, people and design that make a place worth knowing, and the stories that stay with you.
         </p>
         <Placeholder label="Author introduction — write in your own words">
           <p>
-            Introduce yourself here: your name, where you are from or based, and what draws you to travel and to spiritual or
-            cultural places. Two or three short paragraphs is plenty. Avoid anything you are not comfortable sharing publicly.
+            Introduce yourself here: your name, where you are from or based, and what draws you to travel and to the places you write about. Two or three short paragraphs is plenty. Avoid anything you are not comfortable sharing publicly.
           </p>
         </Placeholder>
       </div>
@@ -89,11 +87,10 @@ const principles = [
     <div class="container">
       <div class="section-head reveal">
         <div>
-          <span class="eyebrow">The philosophy</span>
+          <span class="eyebrow">The approach</span>
           <h2 id="philosophy-title">Travel as a way of seeing</h2>
           <p>
-            Travel is more than visiting a destination. It is a chance to discover cultures, understand traditions, connect with
-            nature, and find deeper meaning in everyday life. Spiritual, but never limited to a single path.
+            Travel is more than visiting a destination. It is a chance to discover cultures, taste, notice and learn. The bird in our mark stands for curiosity and freedom, and the work follows it wherever it leads.
           </p>
         </div>
       </div>
@@ -165,7 +162,7 @@ const principles = [
         <span class="eyebrow">Travelling with care</span>
         <h2 id="respect-title">A respectful approach to travel</h2>
         <p class="lede">
-          Sacred places belong first to the people who pray, live and work there. These principles guide how places are visited and
+          Every place belongs first to the people who live, work and pray there. These principles guide how places are visited and
           written about here.
         </p>
         <p class="respect__note">You can edit these principles in <code>src/pages/about.astro</code>.</p>

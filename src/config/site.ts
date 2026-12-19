@@ -4,10 +4,10 @@
  */
 export const site = {
   name: 'The Saffron Routes',
-  tagline: 'Every journey brings you closer to something deeper.',
+  tagline: 'See places. Meet cultures. Find stories.',
   description:
-    'A travel and spirituality journal exploring sacred places, local stories, and the meaning we find in the journeys we take.',
-  authorTitle: 'Spiritual Travel Writer',
+    'An independent travel and culture journal exploring destinations, people, places, design, food and experiences around the world.',
+  authorTitle: 'Travel & Culture Writer',
 
   // EDITABLE: your name as you want it shown. Leave empty to show only the title.
   authorName: '',
@@ -17,7 +17,7 @@ export const site = {
 
   /**
    * Home-page hero photograph, shown inside the arch. Replace /public/images/hero.jpg (ideally a
-   * portrait or square photo about spiritual travel in general, around 1200 px wide) or point
+   * portrait or square photo about travel in general, around 1200 px wide) or point
    * `image` at another file. `focus` is the part of the photo that stays in view when it is
    * cropped, as "x% y%". `quote` is the small card beside the photo; leave it empty to hide it.
    */
@@ -75,17 +75,56 @@ export const nav = [
 ];
 
 export const placeCategories = [
-  'Sacred Places & Temples',
-  'Spiritual Destinations',
+  'Cities & Towns',
   'Heritage & Culture',
-  'Nature & Retreats',
-  'Peaceful Escapes',
+  'Food & Markets',
+  'Nature & Escapes',
+  'Sacred Places',
 ] as const;
 
-export const storyCategories = [
-  'Reflections',
-  'Travel Stories',
-  'Culture & Traditions',
-  'Lessons from the Road',
-  'Mindful Travel',
+/**
+ * The six content pillars. Each one is also a story category, so every story belongs to exactly one.
+ * `icon` is one of the names in src/components/Icon.astro.
+ */
+export const pillars = [
+  {
+    title: 'The Destination Edit',
+    icon: 'pin',
+    text: 'Cities, villages, countries, neighbourhoods and underrated destinations.',
+  },
+  {
+    title: 'Local Culture',
+    icon: 'users',
+    text: 'Food, traditions, people, lifestyle, local markets and everyday experiences.',
+  },
+  {
+    title: 'Design & Heritage',
+    icon: 'camera',
+    text: 'Architecture, museums, old towns, art, crafts and cultural history.',
+  },
+  {
+    title: 'The Experience Edit',
+    icon: 'sun',
+    text: 'Cafes, stays, restaurants, local experiences, shopping and unique things to do.',
+  },
+  {
+    title: 'Travel Intelligence',
+    icon: 'route',
+    text: 'Itineraries, budgets, transport, travel planning, mistakes and useful tips.',
+  },
+  {
+    title: 'Personal Travel Diaries',
+    icon: 'pen',
+    text: 'Experiences, observations, unexpected moments and stories from the road.',
+  },
 ] as const;
+
+export const storyCategories = pillars.map((p) => p.title) as unknown as readonly [string, ...string[]];
+
+/** Where the work lives. `url` is empty until the channel exists. */
+export const platforms = [
+  { name: 'Instagram', purpose: 'Discovery, visual stories and short videos', url: site.instagram.url },
+  { name: 'Website', purpose: 'Detailed destination guides, articles and photo essays', url: '/' },
+  { name: 'YouTube', purpose: 'Destination documentaries and travel diaries', url: '' },
+  { name: 'Pinterest', purpose: 'Travel inspiration and evergreen guides', url: '' },
+];

@@ -6,8 +6,8 @@ import PlaceFeature from '../components/PlaceFeature.astro';
 import StoryCard from '../components/StoryCard.astro';
 import Newsletter from '../components/Newsletter.astro';
 import Icon from '../components/Icon.astro';
-import { getPlaces, getStories } from '../lib/content';
-import { site } from '../config/site';
+import { getPlaces, getStories, slugify } from '../lib/content';
+import { site, pillars } from '../config/site';
 
 const places = (await getPlaces()).slice(0, 6);
 const stories = await getStories();
@@ -19,11 +19,11 @@ const [leadStory, ...moreStories] = featuredStories;
   <section class="hero" aria-labelledby="hero-title">
     <div class="container hero__grid">
       <div class="hero__copy">
-        <p class="hero__kicker">Sacred Places <span aria-hidden="true">·</span> Local Stories <span aria-hidden="true">·</span> Mindful Travel</p>
+        <p class="hero__kicker">Travel <span aria-hidden="true">·</span> Culture <span aria-hidden="true">·</span> People <span aria-hidden="true">·</span> Places <span aria-hidden="true">·</span> Perspectives</p>
         <h1 id="hero-title">
-          <span class="hero__line">Every journey</span> <span class="hero__line">brings you closer</span> <span class="hero__line">to something <em>deeper<svg class="hero__swash" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 40 2, 120 1, 198 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></svg></em>.</span>
+          <span class="hero__line"><em>A different way<svg class="hero__swash" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 40 2, 120 1, 198 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></svg></em></span> <span class="hero__line">to see the world.</span>
         </h1>
-        <p class="hero__text">Practical guides to sacred places, local traditions, and the stories that make every journey meaningful.</p>
+        <p class="hero__text">An independent travel and culture journal exploring destinations, people, design, food and experiences around the world.</p>
         <div class="hero__actions">
           <a class="btn btn--primary btn--lg" href="/places/">Explore Places <Icon name="arrow-right" /></a>
           <a class="btn btn--ghost btn--lg" href="/stories/">Read the Stories</a>
@@ -76,19 +76,40 @@ const [leadStory, ...moreStories] = featuredStories;
     <div class="container intro__inner">
       <div class="intro__copy reveal">
         <span class="eyebrow">Welcome</span>
-        <h2 id="intro-title">More Than Just a Journey</h2>
+        <h2 id="intro-title">Experiences, not just sightseeing</h2>
         <p class="lede">
-          Some journeys take us to new places. Others help us see the world, and ourselves, differently. The Saffron Routes is
-          a space to explore meaningful destinations, discover the stories behind them, and reflect on the beauty of the
-          journey.
+          {site.name} looks at the world through its streets, food, people, design and stories, not only its famous sights.
+          Every place here is explored as somewhere to wander, taste, notice and understand.
         </p>
-        <ul class="intro__pillars">
-          <li><Icon name="compass" /><span>Sacred &amp; meaningful places</span></li>
-          <li><Icon name="feather" /><span>Stories &amp; traditions</span></li>
-          <li><Icon name="leaf" /><span>Reflection &amp; nature</span></li>
-        </ul>
-        <a class="text-link" href="/about/">About The Saffron Routes <Icon name="arrow-right" /></a>
+        <a class="text-link" href="/about/">About {site.name} <Icon name="arrow-right" /></a>
       </div>
+    </div>
+  </section>
+
+  <!-- B2. Content pillars -->
+  <section class="section pillars" aria-labelledby="pillars-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">What you'll find here</span>
+          <h2 id="pillars-title">Six ways into a place</h2>
+          <p>The same destination, seen through different lenses.</p>
+        </div>
+      </div>
+      <ul class="pillars__grid">
+        {
+          pillars.map((p) => (
+            <li class="reveal">
+              <a href={`/stories/?category=${slugify(p.title)}`}>
+                <span class="pillars__icon"><Icon name={p.icon} size={22} /></span>
+                <h3>{p.title}</h3>
+                <p>{p.text}</p>
+                <span class="pillars__more">Read stories <Icon name="arrow-right" size={15} /></span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 
@@ -99,7 +120,7 @@ const [leadStory, ...moreStories] = featuredStories;
         <div>
           <span class="eyebrow">Featured Places</span>
           <h2 id="places-title">Places That Leave a Mark</h2>
-          <p>Sacred sites, heritage towns and peaceful landscapes — each with a story worth discovering.</p>
+          <p>Cities, towns and hidden corners, each seen through its streets, food, design and stories.</p>
         </div>
         <div class="section-head__actions">
           {places.length > 1 && (
@@ -139,7 +160,7 @@ const [leadStory, ...moreStories] = featuredStories;
         <div>
           <span class="eyebrow">Featured Stories</span>
           <h2 id="stories-title">Notes from the Journey</h2>
-          <p>Essays, reflections and cultural stories about travelling with curiosity and care.</p>
+          <p>Guides, essays and diaries about places, people and perspectives.</p>
         </div>
         <a class="btn btn--ghost" href="/stories/">All stories</a>
       </div>
@@ -154,33 +175,33 @@ const [leadStory, ...moreStories] = featuredStories;
     </div>
   </section>
 
-  <!-- E. Reflection -->
+  <!-- E. Brand statement -->
   <section class="reflection" aria-labelledby="reflection-title">
     <div class="reflection__bg" aria-hidden="true">
-      <Cover cover={{ scene: 'lamp', alt: 'An oil lamp glowing over dark water' }} ratio="auto" />
+      <Cover cover={{ scene: 'journey', alt: 'A winding path toward a glowing horizon at dusk' }} ratio="auto" />
     </div>
     <div class="container reflection__inner">
       <h2 id="reflection-title" class="reveal">
-        <span>Pause.</span> <span>Observe.</span> <span>Feel.</span>
+        <span>See places.</span> <span>Meet cultures.</span> <span>Find stories.</span>
       </h2>
       <p class="reflection__quote reveal">
-        “Sometimes the most meaningful part of a journey is not what we see, but what we take home within us.”
+        “Not just new places, but a new perspective.”
       </p>
       <ol class="reflection__steps reveal">
         <li>
           <span class="reflection__num">01</span>
-          <h3>Pause</h3>
-          <p>Let a place arrive before rushing on. Stillness is where noticing begins.</p>
+          <h3>See places</h3>
+          <p>Streets, skylines, landscapes and the design details that give a destination its character.</p>
         </li>
         <li>
           <span class="reflection__num">02</span>
-          <h3>Observe</h3>
-          <p>Watch the rituals, rhythms and people that give a place its meaning.</p>
+          <h3>Meet cultures</h3>
+          <p>Food, traditions, markets and the people who make a place feel alive.</p>
         </li>
         <li>
           <span class="reflection__num">03</span>
-          <h3>Feel</h3>
-          <p>Carry home what stays with you — a lesson, a question, a quiet sense of wonder.</p>
+          <h3>Find stories</h3>
+          <p>Personal observations and unexpected moments that stay with you long after the trip.</p>
         </li>
       </ol>
     </div>
@@ -527,6 +548,64 @@ const [leadStory, ...moreStories] = featuredStories;
     min-width: 0;
   }
 
+  /* Content pillars */
+  .pillars__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.1rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  }
+  .pillars__grid li {
+    display: flex;
+  }
+  .pillars__grid a {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 1.7rem 1.6rem 1.5rem;
+    border-radius: var(--radius);
+    background: var(--white);
+    border: 1px solid var(--line);
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), border-color 0.3s var(--ease);
+  }
+  .pillars__grid a:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+    border-color: #e4cdb4;
+  }
+  .pillars__icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    margin-bottom: 1.1rem;
+    border-radius: 50%;
+    background: #f6e6d4;
+    color: var(--saffron-deep);
+  }
+  .pillars__grid h3 {
+    font-size: 1.65rem;
+    margin: 0 0 0.4rem;
+  }
+  .pillars__grid p {
+    margin: 0 0 1.1rem;
+    color: var(--ink-soft);
+    font-size: 0.97rem;
+  }
+  .pillars__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: auto;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--saffron-deep);
+  }
+
   /* Stories */
   .lead-story:not(:last-child) {
     margin-bottom: clamp(2.5rem, 5vw, 4rem);
@@ -561,7 +640,7 @@ const [leadStory, ...moreStories] = featuredStories;
   }
   .reflection h2 {
     color: var(--white);
-    font-size: clamp(2.8rem, 1.5rem + 6vw, 6.5rem);
+    font-size: clamp(2.4rem, 1.3rem + 4.4vw, 5rem);
     font-weight: 400;
     font-style: italic;
     margin-bottom: 0.4em;
