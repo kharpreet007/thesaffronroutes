@@ -4,20 +4,29 @@
 
 :root {
   /* Palette */
-  --paper: #f8f4ed;
-  --paper-2: #f1eadf;
+  --paper: #fff9f0;
+  --paper-2: #fdeedd;
   --paper-3: #e8dece;
   --ink: #2a2724;
   --ink-soft: #4a443d;
   --ink-faint: #6a6259;
   --line: #ddd3c4;
-  --saffron: #b5612f;
-  --saffron-deep: #8f4520;
+  --saffron: #c94f0b;
+  --saffron-deep: #ad3d08;
   --sage: #6f7f68;
   --sage-soft: #e3e7dc;
   --dusk: #2c3050;
   --dusk-2: #3d4268;
-  --gold: #c9974a;
+  --gold: #e8a22a;
+
+  /* Accent colours */
+  --marigold: #f5a623;
+  --coral: #ee6c4d;
+  --rose: #c23a62;
+  --teal: #0e7c7b;
+  --indigo: #3a3f9a;
+  --leaf: #3d7a3a;
+  --sunrise: linear-gradient(90deg, #c94f0b, #ee6c4d 45%, #c23a62);
   --white: #fffdf9;
 
   /* Type */
